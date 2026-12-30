@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRIPZONE — Gen-Z Storefront (HTML &amp; CSS)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <input type="checkbox" id="drawer-toggle" class="sr-only" aria-hidden="true" />
+  <input type="checkbox" id="cart-toggle" class="sr-only" aria-hidden="true" />
+
+  <div class="vibe-ticker" aria-hidden="true">
+    <span>NO CAP DEALS • FREE EXPRESS DROP OVER ₹999 • 100% PURE HTML &amp; CSS • SWATCHES &amp; TRACKER INCLUDED</span>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="nav-main">
+      <a href="#top" class="brand" aria-label="DRIPZONE Home">
+        <span class="brand-badge">DZ</span>
+        <span class="brand-text">DRIPZONE</span>
+      </a>
+
+      <div class="deliver-to">
+        <span class="deliver-label">DROP ZONE</span>
+        <span class="deliver-value">Indirapuram 201014</span>
+      </div>
+
+      <form class="search-bar" action="#catalog" method="get" aria-label="Search products">
+        <label for="search-scope" class="sr-only">Category</label>
+        <select id="search-scope" class="search-scope">
+          <option value="all">All Vibes</option>
+          <option value="tech">Tech &amp; Audio</option>
+          <option value="streetwear">Streetwear</option>
+          <option value="room">Room Aesthetic</option>
+          <option value="edc">Everyday Carry</option>
+        </select>
+
+        <label for="search-input" class="sr-only">Search items</label>
+        <input
+          id="search-input"
+          type="search"
+          list="common-products"
+          placeholder="Try: sneakers, headphones, hoodie, lamp, keyboard..."
+          autocomplete="off"
+        />
+        <datalist id="common-products">
+          <option value="ANC Wireless Headphones"></option>
+          <option value="Chunky Retro Sneakers"></option>
+          <option value="Oversized Acid-Wash Hoodie"></option>
+          <option value="RGB Sunset &amp; Desk Lamp"></option>
+          <option value="75% Mechanical Keyboard"></option>
+          <option value="Smart Fitness Watch"></option>
+          <option value="Techwear Sling Backpack"></option>
+          <option value="Insulated Aesthetic Tumbler"></option>
+        </datalist>
+
+        <button type="submit" class="search-btn">FIND</button>
+      </form>
+
+      <nav class="nav-actions" aria-label="User actions">
+        <a href="#signin-modal" class="nav-link">
+          <span class="nav-small">Hey bestie</span>
+          <span class="nav-bold">Sign In</span>
+        </a>
+        <a href="#order-confirmed" class="nav-link">
+          <span class="nav-small">Live Status</span>
+          <span class="nav-bold">Track Drop</span>
+        </a>
+        <label for="cart-toggle" class="cart-btn" role="button" tabindex="0">
+          <span class="cart-count">3</span>
+          <span class="nav-bold">BAG</span>
+        </label>
+      </nav>
+    </div>
+
+    <div class="quick-search-strip" aria-label="Popular searches">
+      <span class="strip-label">Trending searches:</span>
+      <a href="#prod-headphones">Headphones</a>
+      <a href="#prod-sneakers">Sneakers</a>
+      <a href="#prod-hoodie">Hoodie</a>
+      <a href="#prod-lamp">Desk Lamp</a>
+      <a href="#prod-keyboard">Keyboard</a>
+      <a href="#prod-watch">Smartwatch</a>
+      <a href="#prod-bag">Backpack</a>
+      <a href="#prod-flask">Tumbler</a>
+    </div>
+  </header>
+
+  <!-- Slide-Out Menu Drawer -->
+  <aside class="drawer-backdrop" aria-label="All Vibes">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <strong>EXPLORE VIBES</strong>
+        <label for="drawer-toggle" class="close-btn" aria-label="Close">&times;</label>
+      </div>
+      <ul class="drawer-list">
+        <li><a href="#catalog">All Drops (8)</a></li>
+        <li><a href="#prod-headphones">Tech &amp; Audio</a></li>
+        <li><a href="#prod-sneakers">Streetwear &amp; Kicks</a></li>
+        <li><a href="#prod-lamp">Room Aesthetic</a></li>
+        <li><a href="#prod-bag">Everyday Carry</a></li>
+        <li><a href="#checkout-modal">Express Checkout</a></li>
+        <li><a href="#order-confirmed">Track Order</a></li>
+      </ul>
+    </div>
+    <label for="drawer-toggle" class="drawer-dismiss"></label>
+  </aside>
+
+  <!-- Slide-Out Bag Drawer -->
+  <aside class="cart-backdrop" aria-label="Your Bag">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <strong>YOUR BAG (3 ITEMS)</strong>
+        <label for="cart-toggle" class="close-btn" aria-label="Close bag">&times;</label>
+      </div>
+
+      <ul class="cart-items">
+        <li>
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=160&q=80" alt="ANC Wireless Headphones" />
+          <div class="cart-item-info">
+            <span class="item-title">Studio ANC Headphones</span>
+            <span class="item-meta">Onyx • One Size • Qty: 1</span>
+            <span class="item-price">₹2,499</span>
+          </div>
+        </li>
+        <li>
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=160&q=80" alt="Chunky Retro Sneakers" />
+          <div class="cart-item-info">
+            <span class="item-title">Volt Runner Sneakers</span>
+            <span class="item-meta">Crimson • UK 9 • Qty: 1</span>
+            <span class="item-price">₹2,999</span>
+          </div>
+        </li>
+        <li>
+          <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=160&q=80" alt="Oversized Hoodie" />
+          <div class="cart-item-info">
+            <span class="item-title">Heavyweight Boxy Hoodie</span>
+            <span class="item-meta">Lime • L • Qty: 1</span>
+            <span class="item-price">₹1,499</span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="cart-summary">
+        <div class="summary-line"><span>Subtotal</span><span>₹6,997</span></div>
+        <div class="summary-line"><span>Gen-Z Student Drop (-10%)</span><span class="green">-₹700</span></div>
+        <div class="summary-line"><span>Delivery</span><span class="green">FREE</span></div>
+        <div class="summary-total"><span>Total</span><span>₹6,297</span></div>
+      </div>
+
+      <a href="#checkout-modal" class="btn-neon btn-block">PROCEED TO CHECKOUT &rarr;</a>
+    </div>
+    <label for="cart-toggle" class="cart-dismiss"></label>
+  </aside>
+
+  <main class="page-container">
+    <section class="hero" aria-label="Featured Drop">
+      <div class="hero-copy">
+        <span class="sticker-tag">SEASON 04 DROP</span>
+        <h1>MAIN CHARACTER ENERGY FOR YOUR DESK &amp; FIT.</h1>
+        <p>Pick your colorway &amp; size right on the card, check out with UPI/BNPL, and scrub the live drop tracker.</p>
+        <div class="hero-cta-row">
+          <a href="#catalog" class="btn-neon">SHOP THE DROP</a>
+          <a href="#order-confirmed" class="btn-ghost">OPEN TRACKER</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=800&q=80" alt="Wireless headphones and desk setup" />
+        <span class="floating-pill">4.9 ★ RATED BY 12K+</span>
+      </div>
+    </section>
+
+    <section class="bento-grid" aria-label="Curated Categories">
+      <article class="bento-card">
+        <div class="card-top"><h2>TECH &amp; AUDIO</h2><span class="mini-badge">HOT</span></div>
+        <a href="#prod-headphones" class="bento-img-wrap">
+          <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=600&q=80" alt="Headphones" />
+        </a>
+        <p>ANC cans, mechanical boards &amp; wrist tech.</p>
+        <a href="#prod-headphones" class="card-link">Explore Tech &rarr;</a>
+      </article>
+      <article class="bento-card">
+        <div class="card-top"><h2>STREETWEAR</h2><span class="mini-badge lime">NEW</span></div>
+        <a href="#prod-sneakers" class="bento-img-wrap">
+          <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=600&q=80" alt="Sneakers" />
+        </a>
+        <p>Oversized 400GSM hoodies &amp; retro runners.</p>
+        <a href="#prod-sneakers" class="card-link">Cop the Fit &rarr;</a>
+      </article>
+      <article class="bento-card">
+        <div class="card-top"><h2>ROOM AESTHETIC</h2><span class="mini-badge">COZY</span></div>
+        <a href="#prod-lamp" class="bento-img-wrap">
+          <img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=600&q=80" alt="Desk lamp" />
+        </a>
+        <p>Warm LED lamps &amp; minimalist study upgrades.</p>
+        <a href="#prod-lamp" class="card-link">Upgrade Space &rarr;</a>
+      </article>
+      <article class="bento-card">
+        <div class="card-top"><h2>EVERYDAY CARRY</h2><span class="mini-badge lime">ESSENTIAL</span></div>
+        <a href="#prod-bag" class="bento-img-wrap">
+          <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80" alt="Backpack" />
+        </a>
+        <p>Weatherproof packs &amp; insulated 1L tumblers.</p>
+        <a href="#prod-bag" class="card-link">Shop EDC &rarr;</a>
+      </article>
+    </section>
+
+    <section id="catalog" class="catalog-section" aria-label="Product Catalog">
+      <input type="radio" name="cat-filter" id="filter-all" class="sr-only" checked />
+      <input type="radio" name="cat-filter" id="filter-tech" class="sr-only" />
+      <input type="radio" name="cat-filter" id="filter-street" class="sr-only" />
+      <input type="radio" name="cat-filter" id="filter-room" class="sr-only" />
+      <input type="radio" name="cat-filter" id="filter-edc" class="sr-only" />
+
+      <div class="catalog-header">
+        <div>
+          <h2>TRENDING DROPS</h2>
+          <p class="sub-note">Every card has CSS-only color &amp; size swatches.</p>
+        </div>
+        <div class="filter-tabs" role="tablist">
+          <label for="filter-all" class="tab-pill">All Drops (8)</label>
+          <label for="filter-tech" class="tab-pill">Tech &amp; Audio</label>
+          <label for="filter-street" class="tab-pill">Streetwear</label>
+          <label for="filter-room" class="tab-pill">Room Aesthetic</label>
+          <label for="filter-edc" class="tab-pill">Everyday Carry</label>
+        </div>
+      </div>
+
+      <div class="product-grid">
+        <!-- 1. Headphones -->
+        <article id="prod-headphones" class="product-card cat-tech">
+          <span class="badge">BESTSELLER</span>
+          <div class="product-media">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Studio ANC Wireless Headphones" loading="lazy" />
+          </div>
+          <span class="cat-tag">Tech &amp; Audio</span>
+          <h3 class="product-title">Studio ANC Wireless Headphones (40h)</h3>
+
+          <div class="swatch-group">
+            <span class="swatch-label">Color</span>
+            <div class="swatch-row">
+              <input type="radio" name="c1" id="c1-onyx" class="sr-only" checked />
+              <label for="c1-onyx" class="color-swatch" style="--sw:#18181b" title="Onyx"></label>
+              <input type="radio" name="c1" id="c1-lime" class="sr-only" />
+              <label for="c1-lime" class="color-swatch" style="--sw:#d9ff00" title="Acid Lime"></label>
+              <input type="radio" name="c1" id="c1-violet" class="sr-only" />
+              <label for="c1-violet" class="color-swatch" style="--sw:#7c3aed" title="Violet"></label>
+            </div>
+          </div>
+          <div class="swatch-group">
+            <span class="swatch-label">Fit</span>
+            <div class="swatch-row">
+              <input type="radio" name="s1" id="s1-std" class="sr-only" checked />
+              <label for="s1-std" class="size-chip">STD</label>
+              <input type="radio" name="s1" id="s1-xl" class="sr-only" />
+              <label for="s1-xl" class="size-chip">XL Cushion</label>
+            </div>
+          </div>
+
+          <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(4.2k)</span></div>
+          <div class="price-row"><span class="price">₹2,499</span><span class="mrp">₹4,999</span><span class="discount">50% OFF</span></div>
+          <div class="card-actions">
+            <label for="cart-toggle" class="btn-neon">Add to Bag</label>
+            <a href="#checkout-modal" class="btn-outline">Buy Now</a>
+          </div>
+        </article>
+
+        <!-- 2. Sneakers -->
+        <article id="prod-sneakers" class="product-card cat-street">
+          <span class="badge lime">LIMITED</span>
+          <div class="product-media">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" alt="Volt Runner Sneakers" loading="lazy" />
+          </div>
+          <span class="cat-tag">Streetwear</span>
+          <h3 class="product-title">Volt Runner Chunky Retro Sneakers</h3>
+
+          <div class="swatch-group">
+            <span class="swatch-label">Color</span>
+            <div class="swatch-row">
+              <input type="radio" name="c2" id="c2-red" class="sr-only" checked />
+              <label for="c2-red" class="color-swatch" style="--sw:#ef4444" title="Crimson"></label>
+              <input type="radio" name="c2" id="c2-white" class="sr-only" />
+              <label for="c2-white" class="color-swatch" style="--sw:#f4f4f5" title="Chalk"></label>
+              <input type="radio" name="c2" id="c2-ink" class="sr-only" />
+              <label for="c2-ink" class="color-swatch" style="--sw:#0b0b0f" title="Obsidian"></label>
+            </div>
+          </div>
+          <div class="swatch-group">
+            <span class="swatch-label">Size</span>
+            <div class="swatch-row">
+              <input type="radio" name="s2" id="s2-7" class="sr-only" />
+              <label for="s2-7" class="size-chip">UK 7</label>
+              <input type="radio" name="s2" id="s2-8" class="sr-only" />
+              <label for="s2-8" class="size-chip">UK 8</label>
+              <input type="radio" name="s2" id="s2-9" class="sr-only" checked />
+              <label for="s2-9" class="size-chip">UK 9</label>
+              <input type="radio" name="s2" id="s2-10" class="sr-only" />
+              <label for="s2-10" class="size-chip">UK 10</label>
+            </div>
+          </div>
+
+          <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9734; <span>(2.8k)</span></div>
+          <div class="price-row"><span class="price">₹2,999</span><span class="mrp">₹5,499</span><span class="discount">45% OFF</span></div>
+          <div class="card-actions">
+            <label for="cart-toggle" class="btn-neon">Add to Bag</label>
+            <a href="#checkout-modal" class="btn-outline">Buy Now</a>
+          </div>
+        </article>
+
+        <!-- 3. Hoodie -->
+        <article id="prod-hoodie" class="product-card cat-street">
+          <div class="product-media">
+            <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" alt="Boxy Hoodie" loading="lazy" />
+          </div>
+          <span class="cat-tag">Streetwear</span>
+          <h3 class="product-title">Heavyweight 400GSM Boxy Hoodie</h3>
+
+          <div class="swatch-group">
+            <span class="swatch-label">Color</span>
+            <div class="swatch-row">
+              <input type="radio" name="c3" id="c3-lime" class="sr-only" checked />
+              <label for="c3-lime" class="color-swatch" style="--sw:#d9ff00" title="Lime"></label>
+              <input type="radio" name="c3" id="c3-pink" class="sr-only" />
+              <label for="c3-pink" class="color-swatch" style="--sw:#ff4d8d" title="Bubblegum"></label>
+              <input type="radio" name="c3" id="c3-black" class="sr-only" />
+              <label for="c3-black" class="color-swatch" style="--sw:#18181b" title="Wash Black"></label>
+            </div>
+          </div>
+          <div class="swatch-group">
+            <span class="swatch-label">Size</span>
+            <div class="swatch-row">
+              <input type="radio" name="s3" id="s3-s" class="sr-only" />
+              <label for="s3-s" class="size-chip">S</label>
+              <input type="radio" name="s3" id="s3-m" class="sr-only" />
+              <label for="s3-m" class="size-chip">M</label>
+              <input type="radio" name="s3" id="s3-l" class="sr-only" checked />
+              <label for="s3-l" class="size-chip">L</label>
+              <input type="radio" name="s3" id="s3-xl" class="sr-only" />
+              <label for="s3-xl" class="size-chip">XL</label>
+            </div>
+          </div>
+
+          <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(1.9k)</span></div>
+          <div class="price-row"><span class="price">₹1,499</span><span class="mrp">₹2,799</span><span class="discount">46% OFF</span></div>
+          <div class="card-actions">
+            <label for="cart-toggle" class="btn-neon">Add to Bag</label>
+            <a href="#checkout-modal" class="btn-outline">Buy Now</a>
+          </div>
+        </article>
+
+        <!-- 4. Desk Lamp -->
+        <article id="prod-lamp" class="product-card cat-room">
+          <span class="badge">VIRAL</span>
+          <div class="product-media">
+            <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80" alt="LED Desk Lamp" loading="lazy" />
+          </div>
+          <span class="cat-tag">Room Aesthetic</span>
+          <h3 class="product-title">Architect Warm-Glow LED Desk Lamp</h3>
+
+          <div class="swatch-group">
+            <span class="swatch-label">Finish</span>
+            <div class="swatch-row">
+              <input type="radio" name="c4" id="c4-brass" class="sr-only" checked />
+              <label for="c4-brass" class="color-swatch" style="--sw:#eab308" title="Brass"></label>
+              <input type="radio" name="c4" id="c4-matte" class="sr-only" />
+              <label for="c4-matte" class="color-swatch" style="--sw:#27272a" title="Matte"></label>
+            </div>
+          </div>
+          <div class="swatch-group">
+            <span class="swatch-label">Pack</span>
+            <div class="swatch-row">
+              <input type="radio" name="s4" id="s4-1" class="sr-only" checked />
+              <label for="s4-1" class="size-chip">1x Lamp</label>
+              <input type="radio" name="s4" id="s4-2" class="sr-only" />
+              <label for="s4-2" class="size-chip">Duo Desk</label>
+            </div>
+          </div>
+
+          <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9734; <span>(980)</span></div>
+          <div class="price-row"><span class="price">₹1,199</span><span class="mrp">₹2,199</span><span class="discount">45% OFF</span></div>
+          <div class="card-actions">
+            <label for="cart-toggle" class="btn-neon">Add to Bag</label>
+            <a href="#checkout-modal" class="btn-outline">Buy Now</a>
+          </div>
+        </article>
+
+        <!-- 5. Keyboard -->
+        <article id="prod-keyboard" class="product-card cat-tech">
+          <div class="product-media">
+            <img src="https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=600&q=80" alt="Mechanical Keyboard" loading="lazy" />
+          </div>
+          <span class="cat-tag">Tech &amp; Audio</span>
+          <h3 class="product-title">75% Hot-Swappable Creamy Keyboard</h3>
+
+          <div class="swatch-group">
+            <span class="swatch-label">Caps</span>
+            <div class="swatch-row">
+              <input type="radio" name="c5" id="c5-retro" class="sr-only" checked />
+              <label for="c5-retro" class="color-swatch" style="--sw:#e4e4e7" title="Retro"></label>
+              <input type="radio" name="c5" id="c5-lilac" class="sr-only" />
+    
